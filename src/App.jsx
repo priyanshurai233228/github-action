@@ -13,6 +13,7 @@ function App() {
           <p>
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
+          <h2>Feature -1 commited</h2>
         </div>
          
       </section>

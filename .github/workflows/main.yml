@@ -1,5 +1,10 @@
 name: first-workflow
-on: push
+on: 
+  push:
+  pull_request:  
+    branches:
+      - main
+      # if you want to run on each pull request then remove "branches"
 jobs:
   first:
     runs-on: ubuntu-latest
