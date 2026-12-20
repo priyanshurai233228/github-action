@@ -78,7 +78,7 @@ jobs:
           retention-days: 7
 
   deploy-job:
-    needs: [build-job]
+    needs: [first,test-job,build-job]
     runs-on: ubuntu-latest
     steps:
       - name: checkout
