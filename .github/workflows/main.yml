@@ -85,7 +85,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: "Install vercel cli"
-        run: npm install --global vercel@latest
+        run: npm install --global vercel
 
       - name: deployment on vercel
-        run: vercel --prod --yes --token="${{secrets.VERCEL}}"
+        run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
