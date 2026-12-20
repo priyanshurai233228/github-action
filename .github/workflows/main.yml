@@ -2,9 +2,9 @@ name: first-workflow
 on:
   push:
   pull_request:
-    branches:
-      - main
-      # if you want to run on each pull request then remove "branches"
+    # branches:
+    #   - main
+    # if you want to run on each pull request then remove "branches"
 jobs:
   first:
     runs-on: ubuntu-latest
@@ -25,12 +25,12 @@ jobs:
         run: npm run lint
 
         # help to send or live on other app for CD
-      - name: create artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: react-build
-          path: dist/
-          retention-days: 7
+      # - name: create artifact
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: react-build
+      #     path: dist/
+      #     retention-days: 7
 
   test-job:
     runs-on: ubuntu-latest
@@ -51,7 +51,7 @@ jobs:
         run: npm run test
 
   build-job:
-    needs: [first,test-job]
+    needs: [first, test-job]
     runs-on: ubuntu-latest
     steps:
       - name: checkout
@@ -76,3 +76,16 @@ jobs:
           name: react-build
           path: dist/
           retention-days: 7
+
+  deploy-job:
+    needs: [first, test-job, build-job]
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: "Install vercel cli"
+        run: npm install --global vercel@latest
+
+      - name: deployment on vercel
+        run: vercel --prod --yes --token="${{secrets.VERCEL}}"
