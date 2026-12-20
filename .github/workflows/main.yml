@@ -78,7 +78,7 @@ jobs:
           retention-days: 7
 
   deploy-job:
-    needs: [first,test-job,build-job]
+    needs: [first, test-job, build-job]
     runs-on: ubuntu-latest
     steps:
       - name: checkout
@@ -87,5 +87,5 @@ jobs:
       - name: "Install vercel cli"
         run: npm install --global vercel@latest
 
-      - name: deployment on vercel 
+      - name: deployment on vercel
         run: vercel --prod --yes --token="${{secrets.REACT_APP}}"
