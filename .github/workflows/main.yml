@@ -88,4 +88,4 @@ jobs:
         run: npm install --global vercel@latest
 
       - name: deployment on vercel 
-        run: vercel --prod --yes --token="${{secrets.REACT_APP}}"
+        run: vercel --prod --yes --token=${{secrets.REACT_APP}}
