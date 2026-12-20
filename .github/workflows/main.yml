@@ -22,7 +22,10 @@ jobs:
         run: npm ci
       
       - name: run eslint
-        run: npm run lint  
+        run: npm run lint
+        
+      - name: run test case
+        run: npm run test
 
       - name: make react build
         run: npm run build
