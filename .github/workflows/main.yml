@@ -1,104 +1,93 @@
 name: first-workflow
-
 on:
   push:
   pull_request:
-
-permissions:
-  contents: read
-
+    # branches:
+    #   - main
+    # if you want to run on each pull request then remove "branches"
 jobs:
   first:
-    name: ESLint
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
+      - name: checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: setup-node-js-in-vm
         uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
 
-      - name: Install Dependencies
+      - name: install dependency
         run: npm ci
 
-      - name: Run ESLint
+      - name: run eslint
         run: npm run lint
 
-  test-job:
-    name: Test
-    runs-on: ubuntu-latest
+        # help to send or live on other app for CD
+      # - name: create artifact
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: react-build
+      #     path: dist/
+      #     retention-days: 7
 
+  test-job:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: setup-node-js-in-vm
         uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
 
-      - name: Install Dependencies
+      - name: install dependency
         run: npm ci
 
-      - name: Run Test Cases
+      - name: run test case
         run: npm run test
 
   build-job:
-    name: Build React App
     needs: [first, test-job]
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
+      - name: checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: setup-node-js-in-vm
         uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
 
-      - name: Install Dependencies
+      - name: install dependency
         run: npm ci
 
-      - name: Build React App
+      - name: make react build
         run: npm run build
 
-      - name: Upload Build Artifact
+        # help to send or live on other app for CD
+      - name: create artifact
         uses: actions/upload-artifact@v4
         with:
           name: react-build
           path: dist/
           retention-days: 7
 
-  deploy-job:
-    name: Deploy to Vercel
-    needs: [first, test-job, build-job]
+  # deploy-job:
+  #   needs: [first, test-job, build-job]
+  #   runs-on: ubuntu-latest
+  #   env:
+  #     vercel_token: "${{secrets.VERCEL_APP}}"
+  #   steps:
+  #     - name: checkout
+  #       uses: actions/checkout@v4
 
-    # Only deploy production from main branch
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  #     - name: "Install vercel cli"
+  #       run: npm install --global vercel
 
-    runs-on: ubuntu-latest
-
-    env:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
-      - name: Install Vercel CLI
-        run: npm install --global vercel@latest
-
-      - name: Deploy to Vercel
-        run: vercel --prod --yes --token="$VERCEL_TOKEN"
+  #     - name: Deploy to Vercel
+  #       run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
