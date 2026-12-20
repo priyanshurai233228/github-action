@@ -76,3 +76,16 @@ jobs:
           name: react-build
           path: dist/
           retention-days: 7
+  
+  deploy-job:
+    needs: [build-job]
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: Install vercel cli
+        run: npm install --global vercel
+
+      - name: deployment on vercel
+        run: vercel --prod --yes --token="${{secrets.REACT_APP}}"  
