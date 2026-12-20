@@ -29,3 +29,12 @@ jobs:
 
       - name: make react build
         run: npm run build
+
+        # help to send or live on other app for CD
+      - name: create artifact
+        uses: actions/upload-artifact@v4
+        with:
+            name: react-build
+            path: dist/
+            retention-days: 7
+
