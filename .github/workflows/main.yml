@@ -25,12 +25,12 @@ jobs:
         run: npm run lint
 
         # help to send or live on other app for CD
-      - name: create artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: react-build
-          path: dist/
-          retention-days: 7
+      # - name: create artifact
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: react-build
+      #     path: dist/
+      #     retention-days: 7
 
   test-job:
     runs-on: ubuntu-latest
@@ -84,8 +84,8 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
 
-      - name: Install vercel cli
-        run: npm install --global vercel
+      - name: "Install vercel cli"
+        run: npm install --global vercel@latest
 
       - name: deployment on vercel
-        run: vercel --prod --yes --token="${{secrets.REACT_APP}}"
+        run: vercel deploy --prod --yes --token="${{secrets.REACT_APP}}"
