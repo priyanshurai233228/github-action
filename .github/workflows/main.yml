@@ -51,6 +51,7 @@ jobs:
         run: npm run test
 
   build-job:
+    needs: [first,test-job]
     runs-on: ubuntu-latest
     steps:
       - name: checkout
