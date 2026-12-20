@@ -1,7 +1,7 @@
 name: first-workflow
-on: 
+on:
   push:
-  pull_request:  
+  pull_request:
     branches:
       - main
       # if you want to run on each pull request then remove "branches"
@@ -11,11 +11,21 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v4
+
+      - name: setup-node-js-in-vm
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
+
       - name: install dependency
         run: npm ci
       
+      - name: run eslint
+        run: npm run lint
+        
+      - name: run test case
+        run: npm run test
+
       - name: make react build
         run: npm run build
