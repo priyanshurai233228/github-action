@@ -77,17 +77,19 @@ jobs:
           path: dist/
           retention-days: 7
 
-  # deploy-job:
-  #   needs: [first, test-job, build-job]
-  #   runs-on: ubuntu-latest
-  #   env:
-  #     vercel_token: "${{secrets.VERCEL_APP}}"
-  #   steps:
-  #     - name: checkout
-  #       uses: actions/checkout@v4
+  deploy-job:
+    needs: [first, test-job, build-job]
+    runs-on: ubuntu-latest
+    env:
+      vercel_token: "${{secrets.VERCEL_TOKEN}}"
+      VERCEL_ORG_ID: "${{secrets.VERCEL_ORG}}"
+      VERCEL_PRO_ID: "${{secrets.VERCEL_PRO}}"
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
 
-  #     - name: "Install vercel cli"
-  #       run: npm install --global vercel
+      - name: "Install vercel cli"
+        run: npm install --global vercel
 
-  #     - name: Deploy to Vercel
-  #       run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
+      - name: Deploy to Vercel
+        run: vercel --prod --yes --token="$vercel_token"
