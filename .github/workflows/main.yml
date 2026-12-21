@@ -81,9 +81,9 @@ jobs:
     needs: [first, test-job, build-job]
     runs-on: ubuntu-latest
     env:
-      vercel_token: "${{secrets.VERCEL_TOKEN}}"
+      VERCEL_TOKEN: "${{secrets.VERCEL_TOKEN}}"
       VERCEL_ORG_ID: "${{secrets.VERCEL_ORG}}"
-      VERCEL_PRO_ID: "${{secrets.VERCEL_PRO}}"
+      VERCEL_PROJECT_ID: "${{secrets.VERCEL_PRO}}"
     steps:
       - name: checkout
         uses: actions/checkout@v4
@@ -91,5 +91,14 @@ jobs:
       - name: "Install vercel cli"
         run: npm install --global vercel
 
+      - name: Pull Vercel Configuration
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build Vercel Project
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+
       - name: Deploy to Vercel
-        run: vercel --prod --yes --token="$vercel_token"
+        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+      # - name: Deploy to Vercel
+      #   run: vercel --prod --yes --token="$vercel_token"
