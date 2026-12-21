@@ -97,6 +97,23 @@ jobs:
       - name: Build Vercel Project
         run: vercel build --prod --token="$VERCEL_TOKEN"
 
+      - name: Verify Vercel production HTML
+        run: |
+          echo "Checking Vercel build output..."
+
+          test -f .vercel/output/static/index.html
+
+          if grep -q "/src/main.jsx" .vercel/output/static/index.html; then
+            echo "ERROR: Development HTML detected!"
+            exit 1
+          fi
+
+          if ! grep -q "/assets/" .vercel/output/static/index.html; then
+            echo "ERROR: Production assets missing!"
+            exit 1
+          fi
+
+          echo "SUCCESS: Production HTML verified!"
       - name: Deploy to Vercel
         run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
 
