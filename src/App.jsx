@@ -1,4 +1,4 @@
-// import "./App.css";
+import "./App.css";
 
 function App() {
   // const [count, setCount] = useState(0)
@@ -6,7 +6,7 @@ function App() {
   return (
     <>
       <section id="center">
-        <div style={{ background: "red" }}>
+        <div>
           <h1>Get started</h1>
 
           <h2>Feature -1 commited</h2>
